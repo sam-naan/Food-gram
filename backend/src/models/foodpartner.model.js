@@ -2,7 +2,11 @@ const mongoose = require('mongoose');
 
 // Define the FoodPartner schema
 const foodPartnerSchema = new mongoose.Schema({
-    name: {
+    restaurant_name: {
+        type: String,
+        required: true
+    },
+    owner_name: {
         type: String,
         required: true
     },
@@ -10,6 +14,14 @@ const foodPartnerSchema = new mongoose.Schema({
         type: String,
         required: true,
         unique: true
+    },
+    phone_no: {
+        type: String,
+        required: true
+    },
+    address: {
+        type: String,
+        required: true
     },
     password: {
         type: String,

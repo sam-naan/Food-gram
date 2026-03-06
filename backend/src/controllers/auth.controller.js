@@ -5,10 +5,10 @@ const jwt = require('jsonwebtoken');
 
 // Register user
 async function registerUser(req, res) {
-    const { fullname, email, password } = req.body;
+    const { fullname, username, email, password } = req.body;
     
     const isUserAlreadyExists = await userModel.findOne({
-        email
+        $or: [{ email }, { username }]
     });
 
     if (isUserAlreadyExists) {
@@ -23,6 +23,7 @@ async function registerUser(req, res) {
     // Create a new user with the hashed password
     const user = await userModel.create({
         fullname,
+        username,
         email,
         password: hashedPassword
     });
@@ -39,6 +40,7 @@ async function registerUser(req, res) {
         user: {
             id: user._id,
             email: user.email,
+            username: user.username,
             fullname: user.fullname,
         }
     })
@@ -49,12 +51,12 @@ async function loginUser(req, res) {
         const { email, password } = req.body;
         
         const user = await userModel.findOne({
-            email
+            $or: [{ email }, { username }]
         });
 
         if (!user) {
             return res.status(400).json({
-                message: 'Invalid email or password'
+                message: 'Invalid email/username'
             });
         }
         // Compare the password with the hashed password
@@ -62,7 +64,7 @@ async function loginUser(req, res) {
         // If the password is invalid, return an error response
         if (!isPasswordValid) {
             return res.status(400).json({
-                message: 'Invalid email or password'
+                message: 'Invalid password'
             });
         }
         // Generate a JWT token for the user
@@ -77,6 +79,7 @@ async function loginUser(req, res) {
             user: {
                 id: user._id,
                 email: user.email,
+                username: user.username,
                 fullname: user.fullname,
             }
         })
@@ -93,7 +96,7 @@ async function logoutUser(req, res) {
 
 // Register Food Partner
 async function registerFoodPartner(req, res) {
-    const { name, email, password } = req.body;
+    const { restaurant_name, owner_name, email, phone_no, address, password } = req.body;
 
     const isAccountAlreadyExists = await foodPartnerModel.findOne({
         email
@@ -110,8 +113,11 @@ async function registerFoodPartner(req, res) {
 
     // Create a new food partner with the hashed password
     const foodPartner = await foodPartnerModel.create({
-        name,
+        restaurant_name,
+        owner_name,
         email,
+        phone_no,
+        address,
         password: hashedPassword
     });
 
@@ -128,7 +134,10 @@ async function registerFoodPartner(req, res) {
         foodPartner: {
             id: foodPartner._id,
             email: foodPartner.email,
-            name: foodPartner.name,
+            restaurant_name: foodPartner.restaurant_name,
+            owner_name: foodPartner.owner_name,
+            phone_no: foodPartner.phone_no,
+            address: foodPartner.address
         }
     })
 }
@@ -167,7 +176,10 @@ async function loginFoodPartner(req, res) {
         foodPartner: {
             id: foodPartner._id,
             email: foodPartner.email,
-            name: foodPartner.name,
+            restaurant_name: foodPartner.restaurant_name,
+            owner_name: foodPartner.owner_name,
+            phone_no: foodPartner.phone_no,
+            address: foodPartner.address
         }
     })
 }
