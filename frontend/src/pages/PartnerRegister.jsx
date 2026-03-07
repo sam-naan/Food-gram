@@ -1,7 +1,34 @@
 import "../App.css";
 import { Link } from "react-router-dom";
+import axios from "axios";
 
-function PartnerRegister() {
+const PartnerRegister = () => {
+  const Register = async (e) => {
+    e.preventDefault();
+    // Grab values from form inputs
+    const restaurantName = e.target.restaurantName.value;
+    const ownerName = e.target.ownerName.value;
+    const email = e.target.email.value;
+    const phone = e.target.phone.value;
+    const address = e.target.address.value;
+    const password = e.target.password.value;
+
+    try {
+      // Send registration data to backend API
+      await axios.post("http://localhost:3000/api/auth/food-partner/register", {
+        restaurantName,
+        ownerName,
+        email,
+        phone,
+        address,
+        password
+      });
+    } catch (error) {
+      console.error("Registration error:", error);
+      alert("Something went wrong. Please try again.");
+    }
+  };
+
   return (
     <div className="auth-container">
       <div className="auth-card">
@@ -17,8 +44,7 @@ function PartnerRegister() {
             Reach thousands of hungry customers with Food-Gram
           </p>
 
-          <form className="auth-form">
-
+          <form className="auth-form" onSubmit={Register}>
             <div className="input-group">
               <label>Restaurant Name</label>
               <input
