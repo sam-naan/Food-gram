@@ -8,7 +8,7 @@ async function registerUser(req, res) {
     const { fullname, username, email, password } = req.body;
     
     const isUserAlreadyExists = await userModel.findOne({
-        $or: [{ email }, { username }]
+        email
     });
 
     if (isUserAlreadyExists) {
@@ -51,7 +51,7 @@ async function loginUser(req, res) {
         const { email, password } = req.body;
         
         const user = await userModel.findOne({
-            $or: [{ email }, { username }]
+            email
         });
 
         if (!user) {

@@ -1,7 +1,14 @@
-import "../App.css";
+import React from "react";
+import { Link } from "react-router-dom";
+import "../../App.css";
+import "../../styles/variables.css";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const UserRegister = () => {
+
+  const navigate = useNavigate();
+
   const Register = async (e) => {
     e.preventDefault();
 
@@ -14,17 +21,22 @@ const UserRegister = () => {
 
 
     try {
-      await axios.post("http://localhost:3000/api/auth/user/register", {
+      const Response = await axios.post("http://localhost:3000/api/auth/user/register", {
         fullname: firstName + " " + lastName,
         username,
         email,
         password,
+      },{
+        withCredentials: true
       });
       alert("Account created successfully!");
+      console.log(Response.data);
+      navigate("/");
     } catch (err) {
       console.error("Registration error:", err);
       alert("Something went wrong. Please try again.");
     }
+
   };
 
   return (

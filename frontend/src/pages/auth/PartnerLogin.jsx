@@ -1,9 +1,30 @@
-import "../App.css";
+import React from "react";
+import { Link } from "react-router-dom";
+import "../../App.css";
+import "../../styles/variables.css";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const PartnerLogin = () => {
-  
+  const navigate = useNavigate();
+  const Login = async (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
 
-
+    try {
+      const Response = await axios.post("http://localhost:3000/api/auth/food-partner/login", {
+        email,
+        password
+      });
+      console.log(Response.data);
+      alert("Login successful!");
+      navigate("/create-food");
+    } catch (error) {
+      console.error("Login error:", error);
+      alert("Invalid email or password. Please try again.");
+    }
+  };
 
   return (
     <div className="auth-container">
@@ -20,12 +41,13 @@ const PartnerLogin = () => {
             Manage your kitchen, orders and customers in one place
           </p>
 
-          <form className="auth-form">
+          <form className="auth-form" onSubmit={Login}>
 
             <div className="input-group">
               <label>Email</label>
               <input
                 type="email"
+                name="email"
                 placeholder="chef@restaurant.com"
               />
             </div>
@@ -34,6 +56,7 @@ const PartnerLogin = () => {
               <label>Password</label>
               <input
                 type="password"
+                name="password"
                 placeholder="Enter your password"
               />
             </div>

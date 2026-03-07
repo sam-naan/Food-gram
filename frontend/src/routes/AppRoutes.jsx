@@ -1,9 +1,11 @@
 import React from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import UserRegister from "../pages/UserRegister";
-import UserLogin from "../pages/UserLogin";
-import PartnerRegister from "../pages/PartnerRegister";
-import PartnerLogin from "../pages/PartnerLogin";
+import UserRegister from "../pages/auth/UserRegister";
+import UserLogin from "../pages/auth/UserLogin";
+import PartnerRegister from "../pages/auth/PartnerRegister";
+import PartnerLogin from "../pages/auth/PartnerLogin";
+import Home from '../pages/general/Home';
+import CreateFood from '../pages/foood-partner/CreateFood';
 
 const AppRoutes = () => {
   return (
@@ -13,6 +15,8 @@ const AppRoutes = () => {
         <Route path="/user/login" element={<UserLogin />} />
         <Route path="/food-partner/register" element={<PartnerRegister />} />
         <Route path="/food-partner/login" element={<PartnerLogin />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/create-food" element={<CreateFood />} />
       </Routes>
     </Router> 
   )
