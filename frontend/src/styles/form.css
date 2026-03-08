@@ -1,0 +1,81 @@
+/* Form */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-top: 5px;
+}
+
+textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  resize: none;
+}
+
+/* Checkbox */
+
+.checkbox-group {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  color: gray;
+}
+
+.checkbox-group span {
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Terms */
+
+.terms {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.terms span {
+  color: var(--primary);
+  cursor: pointer;
+}
+
+/* Password label */
+
+.password-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.password-label a {
+  font-size: 12px;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.forgot-password {
+  text-align: right;
+  font-size: 13px;
+}
+
+.forgot-password a {
+  color: var(--primary);
+  cursor: pointer;
+  font-weight: 500;
+}

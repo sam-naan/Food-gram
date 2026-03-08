@@ -1,0 +1,65 @@
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Container */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-container {
+    background: var(--bg-dark);
+  }
+}
+
+/* Card */
+
+.auth-card {
+  width: 420px;
+  background: var(--card-light);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-card {
+    background: var(--card-dark);
+  }
+}
+
+/* Header */
+
+.auth-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.logo {
+  font-style: italic;
+}
+
+/* Content */
+
+.auth-content {
+  padding: 32px;
+}
+
+.auth-content h1 {
+  margin: 0;
+}
+
+.subtitle {
+  color: gray;
+  font-size: 14px;
+  margin-bottom: 20px;
+}

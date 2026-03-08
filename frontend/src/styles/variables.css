@@ -1,14 +1,20 @@
-:root {
-  --primary: #ff4d4d;
+:root{
+  --bg-light:#f8f5f5;
+  --bg-dark:#0f0f0f;
 
-  --bg-light: #f8f5f5;
-  --bg-dark: #1a1a1a;
+  --card-light:#ffffff;
+  --card-dark:#1a1a1a;
 
-  --card-light: #ffffff;
-  --card-dark: #242424;
+  --border:#e5e5e5;
+  --primary:#ff4d4d;
 
-  --text-light: #111111;
-  --text-dark: #ffffff;
+  --input-bg:#ffffff;
+  --text:#111;
+}
 
-  --border: #e5e5e5;
+@media (prefers-color-scheme: dark){
+:root{
+  --input-bg:#222;
+  --text:#fff;
+}
 }

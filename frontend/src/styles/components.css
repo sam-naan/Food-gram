@@ -1,0 +1,71 @@
+/* Button */
+
+.primary-btn {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Divider */
+
+.divider {
+  text-align: center;
+  margin: 15px 0;
+  color: gray;
+}
+
+/* Social */
+
+.social-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.social-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Partner Login */
+
+.partner-login {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.partner-login p {
+  font-size: 13px;
+  color: gray;
+  margin-bottom: 10px;
+}
+
+.partner-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Footer */
+
+.auth-footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.auth-footer a {
+  color: var(--primary);
+  font-weight: bold;
+}
