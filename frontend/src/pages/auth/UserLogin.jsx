@@ -4,7 +4,6 @@ import "../../App.css";
 import "../../styles/variables.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-// import axios from "axios";
 
 const UserLogin = () => {
 
@@ -23,7 +22,7 @@ const UserLogin = () => {
       });
       alert("Login successful!");
       console.log(Login.data);
-      navigate("/");
+      navigate("/home");
 
     } catch (err) {
       console.error("Login error:", err);

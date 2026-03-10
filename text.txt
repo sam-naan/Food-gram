@@ -1,4 +1,0 @@
-prompt for my foodgram applicationnow i wnat prompt for the home page of user UI
-where user will able to reels like instagram/tiktok where user can srcoll video  of food partner video and the videos should cover the entires screen , one video at a time, their will be snapping feature for scrolling video so that each video cover the entire screen.
-
-there will an Business name of food patner on bottom of the each video( whcih is regiseted in food partner page) ans side of that there should be "Visit Store" button, the description above that and it should be truncated so that it dosent take more than two lines in the UI.

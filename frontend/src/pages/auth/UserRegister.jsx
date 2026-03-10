@@ -31,7 +31,7 @@ const UserRegister = () => {
       });
       alert("Account created successfully!");
       console.log(Response.data);
-      navigate("/");
+      navigate("/home");
     } catch (err) {
       console.error("Registration error:", err);
       alert("Something went wrong. Please try again.");
