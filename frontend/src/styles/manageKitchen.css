@@ -1,0 +1,120 @@
+.kitchen-container{
+  min-height:100vh;
+}
+
+.kitchen-header{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  border-bottom:1px solid rgba(0,0,0,0.05);
+  position:sticky;
+  top:0;
+}
+
+.title{
+  font-size:20px;
+  font-weight:bold;
+}
+
+.profile-btn{
+  position:absolute;
+  right:16px;
+}
+
+.section{
+  padding:16px;
+}
+
+.section-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+}
+
+.upload-btn{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  color:#ff4d4d;
+}
+
+.meal-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.meal-card{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  aspect-ratio:3/4;
+}
+
+.meal-bg{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+}
+
+.meal-info{
+  position:absolute;
+  bottom:0;
+  padding:10px;
+  color:white;
+}
+
+.meal-title{
+  font-size:13px;
+  font-weight:bold;
+}
+
+.meal-stats{
+  font-size:11px;
+  display:flex;
+  gap:8px;
+}
+
+.add-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border:2px dashed rgba(255,77,77,0.3);
+  border-radius:12px;
+  color:#ff4d4d;
+}
+
+.profile-options{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.profile-option{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px;
+  border-radius:12px;
+  background:white;
+}
+
+.option-left{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.option-title{
+  font-weight:bold;
+  font-size:14px;
+}
+
+.option-desc{
+  font-size:12px;
+  color:gray;
+}
