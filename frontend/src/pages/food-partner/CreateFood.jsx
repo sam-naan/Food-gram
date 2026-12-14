@@ -1,4 +1,4 @@
-import "../styles/manageKitchen.css";
+import "../../styles/manageKitchen.css";
 
 export default function ManageKitchen() {
   const meals = [
