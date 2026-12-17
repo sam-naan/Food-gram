@@ -80,14 +80,18 @@ const UserLogin = () => {
           </div>
 
           <div className="social-buttons">
-            <button className="social-btn">Google</button>
-            <button className="social-btn">Apple</button>
+            <button type="button" className="social-btn">Google</button>
+            <button type="button" className="social-btn">Apple</button>
           </div>
 
           <div className="food-partner-login">
             <p>Are you a food partner?</p>
-            <button className="partner-btn">
-              <a href="/food-partner/login"> Partner Login</a>
+            <button
+              type="button"
+              className="partner-btn"
+              onClick={() => navigate("/food-partner/login")}
+            >
+              Partner Login
             </button>
           </div>
 
@@ -95,8 +99,8 @@ const UserLogin = () => {
 
         <div className="auth-footer">
           <p>
-            Don't have an account?
-            <a href="/user/register"> Create an account</a>
+            Don't have an account?{" "}
+            <Link to="/user/register">Create an account</Link>
           </p>
         </div>
 

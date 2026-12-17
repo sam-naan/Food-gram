@@ -98,15 +98,15 @@ const UserRegister = () => {
           </div>
 
           <div className="social-buttons">
-            <button className="social-btn">Google</button>
-            <button className="social-btn">Facebook</button>
+            <button type="button" className="social-btn">Google</button>
+            <button type="button" className="social-btn">Facebook</button>
           </div>
         </div>
 
         <div className="auth-footer">
           <p>
-            Already have an account?
-            <a href="/user/login"> Log in</a>
+            Already have an account?{" "}
+            <Link to="/user/login">Log in</Link>
           </p>
         </div>
       </div>

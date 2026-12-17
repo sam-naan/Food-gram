@@ -126,7 +126,7 @@ Open **http://localhost:5173**. The backend only accepts requests from this addr
 | Partner login | http://localhost:5173/food-partner/login |
 | Manage Kitchen (partners) | http://localhost:5173/create-food |
 
-> 💡 The feed is empty until a food partner uploads a video. For now, upload with an API tool like Postman (see below), using a clip from the `videos/` folder.
+> 💡 The feed is empty until a food partner uploads a video. You can run `npm run seed` inside `backend/` to load sample clips from `videos/` (and demo accounts) without needing an ImageKit account, or upload via an API tool like Postman.
 
 ## 🔌 API reference
 

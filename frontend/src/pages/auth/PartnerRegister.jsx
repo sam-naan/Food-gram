@@ -26,6 +26,8 @@ const PartnerRegister = () => {
         phone_no,
         address,
         password
+      }, {
+        withCredentials: true
       });
 
       alert("Partner registered successfully!");
@@ -127,8 +129,8 @@ const PartnerRegister = () => {
 
           <div className="auth-footer">
             <p>
-              Already a partner?
-              <a href="/food-partner/login"> Sign In</a>
+              Already a partner?{" "}
+              <Link to="/food-partner/login">Sign In</Link>
             </p>
           </div>
 

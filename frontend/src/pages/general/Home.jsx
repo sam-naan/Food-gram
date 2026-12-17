@@ -46,58 +46,68 @@ const Home = () => {
   axios
     .get("http://localhost:3000/api/food", { withCredentials: true })
     .then((response) => {
-      setVideos(response.data.foodItems);
-      navigate("/home");
+      setVideos(response.data.foodItems || []);
     })
     .catch((error) => {
+      if (error.response?.status === 401) {
+        navigate("/user/login");
+        return;
+      }
       console.error("Error fetching food items:", error);
     });
-}, []); // run only once
+}, [navigate]);
 
   return (
     <main className="reels-feed">
-      {videos.map((item, index) => (
-        <section key={item._id} className="reel-item">
-          <video
-            ref={(el) => (videoRefs.current[index] = el)}
-            data-index={index}
-            className="reel-video"
-            src={item.video}
-            loop
-            autoPlay
-            muted
-            preload="metadata"
-            playsInline
-          />
+      {videos.length === 0 ? (
+        <div className="feed-empty">
+          <h2>No food reels yet</h2>
+          <p>Check back soon or seed sample videos from the backend.</p>
+        </div>
+      ) : (
+        videos.map((item, index) => (
+          <section key={item._id} className="reel-item">
+            <video
+              ref={(el) => (videoRefs.current[index] = el)}
+              data-index={index}
+              className="reel-video"
+              src={item.video}
+              loop
+              autoPlay
+              muted
+              preload="metadata"
+              playsInline
+            />
 
-          <div className="reel-overlay">
-            <div className="store-info">
-              <div className="store-left">
-                <div
-                  className="store-avatar"
-                  style={{ backgroundImage: `url(${item.profile})` }}
-                />
-                <div>
-                  <h2>{item.name}</h2>
-                  <p>{item.handle}</p>
+            <div className="reel-overlay">
+              <div className="store-info">
+                <div className="store-left">
+                  <div
+                    className="store-avatar"
+                    style={item.profile ? { backgroundImage: `url(${item.profile})` } : undefined}
+                  />
+                  <div>
+                    <h2>{item.name}</h2>
+                    {item.handle && <p>{item.handle}</p>}
+                  </div>
                 </div>
+                <Link
+                  to={`/food-partner/${item.foodPartner}`}
+                  className="visit-btn"
+                >
+                  Visit Store
+                </Link>
               </div>
-              <Link
-                to={`/food-partner/${item.foodPartner}`}
-                className="visit-btn"
-              >
-                Visit Store
-              </Link>
-            </div>
 
-            <p className="reel-description">{item.description}</p>
+              <p className="reel-description">{item.description}</p>
 
-            <div className="progress-bar">
-              <div className="progress-fill"></div>
+              <div className="progress-bar">
+                <div className="progress-fill"></div>
+              </div>
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        ))
+      )}
     </main>
   );
 };

@@ -16,6 +16,8 @@ const PartnerLogin = () => {
       const Response = await axios.post("http://localhost:3000/api/auth/food-partner/login", {
         email,
         password
+      }, {
+        withCredentials: true
       });
       console.log(Response.data);
       alert("Login successful!");
@@ -65,7 +67,7 @@ const PartnerLogin = () => {
               <a>Forgot Password?</a>
             </div>
 
-            <button className="primary-btn">
+            <button className="primary-btn" type="submit">
               Sign In to Kitchen
             </button>
 
@@ -73,8 +75,8 @@ const PartnerLogin = () => {
 
           <div className="auth-footer">
             <p>
-              New to Food-Gram?
-              <a href="/food-partner/register"> Apply to be a Partner</a>
+              New to Food-Gram?{" "}
+              <Link to="/food-partner/register">Apply to be a Partner</Link>
             </p>
           </div>
 
