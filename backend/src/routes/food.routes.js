@@ -12,9 +12,9 @@ router.post('/',
     authMiddleware.authFoodPartnerMiddleware, 
     upload.single('video'), 
     foodController.createFood);
-// Route to get all food items
+// Route to get all food items (customers and food partners)
 router.get('/',
-    authMiddleware.authUserMiddleware,
+    authMiddleware.authAnyMiddleware,
     foodController.getFoodItems
 );
 module.exports = router
