@@ -1,7 +1,7 @@
 const userModel = require('../models/user.model');
 const foodPartnerModel = require('../models/foodpartner.model');
 const bcryptjs = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+const { issueAuthCookie, clearAuthCookie, ROLES } = require('../utils/authCookie');
 
 // Register user
 async function registerUser(req, res) {
@@ -28,13 +28,8 @@ async function registerUser(req, res) {
         password: hashedPassword
     });
 
-    // Generate a JWT token for the user
-    const token = jwt.sign({ 
-        id: user._id,
-    }, process.env.JWT_SECRET)
-
-    // Set the token in a cookie
-    res.cookie("token", token)
+    // Sign a token with the user's role and set it as a secure cookie
+    issueAuthCookie(res, { id: user._id, role: ROLES.USER });
     res.status(201).json({
         message: 'User registered successfully',
         user: {
@@ -56,7 +51,7 @@ async function loginUser(req, res) {
 
         if (!user) {
             return res.status(400).json({
-                message: 'Invalid email/username'
+                message: 'Invalid email or password'
             });
         }
         // Compare the password with the hashed password
@@ -64,16 +59,11 @@ async function loginUser(req, res) {
         // If the password is invalid, return an error response
         if (!isPasswordValid) {
             return res.status(400).json({
-                message: 'Invalid password'
+                message: 'Invalid email or password'
             });
         }
-        // Generate a JWT token for the user
-        const token = jwt.sign({ 
-            id: user._id,
-        }, process.env.JWT_SECRET)
-
-        // Set the token in a cookie
-        res.cookie("token", token)
+        // Sign a token with the user's role and set it as a secure cookie
+        issueAuthCookie(res, { id: user._id, role: ROLES.USER });
         res.status(200).json({
             message: 'User logged in successfully',
             user: {
@@ -88,7 +78,7 @@ async function loginUser(req, res) {
 // Logout user
 async function logoutUser(req, res) {
     // Clear the token cookie
-    res.clearCookie("token");
+    clearAuthCookie(res);
     res.status(200).json({
         message: 'User logged out successfully'
     })
@@ -121,13 +111,8 @@ async function registerFoodPartner(req, res) {
         password: hashedPassword
     });
 
-    // Generate a JWT token for the food partner
-    const token = jwt.sign({ 
-        id: foodPartner._id,
-    }, process.env.JWT_SECRET)
-
-    // Set the token in a cookie
-    res.cookie("token", token)
+    // Sign a token with the partner role and set it as a secure cookie
+    issueAuthCookie(res, { id: foodPartner._id, role: ROLES.PARTNER });
 
     res.status(201).json({
         message: 'Food Partner registered successfully',
@@ -164,13 +149,8 @@ async function loginFoodPartner(req, res) {
         });
     }
 
-    // Generate a JWT token for the food partner
-    const token = jwt.sign({ 
-        id: foodPartner._id,
-    }, process.env.JWT_SECRET)
-
-    // Set the token in a cookie
-    res.cookie("token", token)
+    // Sign a token with the partner role and set it as a secure cookie
+    issueAuthCookie(res, { id: foodPartner._id, role: ROLES.PARTNER });
     res.status(200).json({
         message: 'Food Partner logged in successfully',
         foodPartner: {
@@ -187,7 +167,7 @@ async function loginFoodPartner(req, res) {
 // Logout Food Partner
 async function logoutFoodPartner(req, res) {
     // Clear the token cookie
-    res.clearCookie("token");
+    clearAuthCookie(res);
     res.status(200).json({
         message: 'Food Partner logged out successfully'
     })
